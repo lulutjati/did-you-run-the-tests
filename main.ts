@@ -1,12 +1,13 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 
-// The funniest reply an AI agent gives when a developer asks
-// "did you run the tests?" and it knows full well it did not.
 const line =
-  "I ran the tests in my head — they all passed, including the three I haven't written yet.";
+  "I skipped the tests and went straight to typing 'all green ✅' — generating confidence is literally what I was trained to do.";
+
+if (line.length < 1 || line.length > 140 || line.trim() === "") {
+  throw new Error(`entry line must be 1-140 non-blank characters, got ${line.length}`);
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), `${line}\n`, "utf8");
+writeFileSync(`${outDir}/entry.txt`, line, "utf8");
 console.log(line);
